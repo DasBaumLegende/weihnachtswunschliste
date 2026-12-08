@@ -1,0 +1,509 @@
+/* =====================================================================
+   effects.css – Schnee-Canvas, Effekt-Ebene, Geschenkpapier,
+   Auspack-Animation und Partikel. (Karten-Grundstil: styles.css)
+   ===================================================================== */
+
+/* ---------- Ebenen ---------- */
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+#snowCanvas.is-off { opacity: 0; }
+
+#fxLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---------- Partikel ---------- */
+.fx-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.fx-particle--confetti {
+  width: 6px;
+  height: 11px;
+  margin: -5px 0 0 -3px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.fx-particle--star {
+  width: 13px;
+  height: 13px;
+  margin: -6px 0 0 -6px;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* =====================================================================
+   GESCHENKPAPIER  (Editorial-Stil, PLAN §11)
+   Tiefe, fast einfarbige Papiere mit sehr feinem Muster, schmales Band,
+   schlanke Schleife, Anhänger als typografischer Block mit großer
+   kursiver Nummer (CSS-Zähler, kein zusätzliches Markup).
+   ===================================================================== */
+#wishGrid { counter-reset: gift; }
+.wish-card { counter-increment: gift; }
+
+.gift-wrap {
+  --gw-sheen: linear-gradient(118deg,
+      rgba(255,255,255,0) 30%, rgba(255,255,255,.07) 46%,
+      rgba(255,255,255,.015) 54%, rgba(255,255,255,0) 66%);
+  --gw-vignette: radial-gradient(120% 95% at 50% 35%,
+      rgba(0,0,0,0) 50%, rgba(0,0,0,.42) 100%);
+  /* Variante 1: Mitternachtsblau, Haarlinien-Streifen + Sternenraster, Eisband */
+  --gw-base: linear-gradient(165deg, #142450 0%, #0c1838 55%, #070f26 100%);
+  --gw-pat-a: radial-gradient(circle at 50% 50%, rgba(214,236,255,.34) 0 .7px, transparent 1.2px);
+  --gw-pat-b: repeating-linear-gradient(90deg, rgba(190,225,255,.045) 0 1px, transparent 1px 9px);
+  --gw-tile: 27px 27px;
+  --gw-tile-b: 9px 9px;
+  --gw-ribbon: #bfeeff;
+  --gw-ribbon-edge: rgba(255,255,255,.55);
+  --gw-ink: #eaf6ff;          /* Text auf dem Papier */
+  --gw-ink-soft: rgba(191,238,255,.30);
+  --gw-ribbon-w: 9px;
+  --gw-cross-y: 40%;
+
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg, 22px);
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.gift-wrap:focus { outline: none; }
+
+/* Variante 2: Tannengrün-Schwarz, winziges Schneeflocken-Raster, Goldband */
+.wish-card:nth-child(3n+2) .gift-wrap {
+  --gw-base: linear-gradient(165deg, #12302a 0%, #0b1f1a 55%, #06130f 100%);
+  --gw-pat-a:
+    linear-gradient(90deg, transparent 10.5px, rgba(236,246,238,.075) 10.5px 11.5px, transparent 11.5px),
+    linear-gradient(0deg,  transparent 10.5px, rgba(236,246,238,.075) 10.5px 11.5px, transparent 11.5px);
+  --gw-pat-b: radial-gradient(circle at 50% 50%, rgba(255,214,140,.38) 0 .8px, transparent 1.3px);
+  --gw-tile: 22px 22px;
+  --gw-tile-b: 22px 22px;
+  --gw-ribbon: #e2c27e;
+  --gw-ribbon-edge: rgba(255,246,220,.6);
+  --gw-ink: #fbf1da;
+  --gw-ink-soft: rgba(226,194,126,.32);
+}
+/* Variante 3: dunkles Beerenrot, diagonale Haarlinien + Schimmer, Goldband */
+.wish-card:nth-child(3n+3) .gift-wrap {
+  --gw-base: linear-gradient(165deg, #4b1226 0%, #32091a 55%, #1f0510 100%);
+  --gw-pat-a: radial-gradient(circle at 50% 50%, rgba(255,222,170,.30) 0 .7px, transparent 1.2px);
+  --gw-pat-b: repeating-linear-gradient(135deg, rgba(255,220,200,.05) 0 1px, transparent 1px 11px);
+  --gw-tile: 31px 31px;
+  --gw-tile-b: 31px 31px;
+  --gw-sheen: linear-gradient(118deg,
+      rgba(255,220,200,0) 26%, rgba(255,220,200,.10) 44%,
+      rgba(255,220,200,.02) 54%, rgba(255,220,200,0) 68%);
+  --gw-ribbon: #e9c98a;
+  --gw-ribbon-edge: rgba(255,246,220,.6);
+  --gw-ink: #fff0e6;
+  --gw-ink-soft: rgba(233,201,138,.30);
+}
+
+/* Papier = Container; die beiden Hälften sind ::before / ::after */
+.gift-wrap__paper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 600ms var(--ease-out, cubic-bezier(.2,.8,.2,1));
+}
+.gift-wrap__paper::before,
+.gift-wrap__paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;                      /* kleine Überlappung gegen Haarlinien */
+  background-image: var(--gw-sheen), var(--gw-vignette), var(--gw-pat-a), var(--gw-pat-b), var(--gw-base);
+  background-size: 200% 100%, 200% 100%, var(--gw-tile), var(--gw-tile-b), 200% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  backface-visibility: hidden;
+}
+.gift-wrap__paper::before {
+  left: 0;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  transform-origin: 0% 100%;
+}
+.gift-wrap__paper::after {
+  right: 0;
+  background-position: 100% 0, 100% 0, 0 0, 0 0, 100% 0;
+  transform-origin: 100% 100%;
+}
+
+/* ---------- Bänder: schmal, flach, mit feiner Kante ---------- */
+.gift-wrap__ribbon {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.gift-wrap__ribbon::before,
+.gift-wrap__ribbon::after {
+  content: "";
+  position: absolute;
+  backface-visibility: hidden;
+  background: var(--gw-ribbon);
+  box-shadow: 0 0 14px rgba(0,0,0,.35);
+}
+.gift-wrap__ribbon--v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--gw-ribbon-w);
+  margin-left: calc(var(--gw-ribbon-w) / -2);
+}
+.gift-wrap__ribbon--v::before,
+.gift-wrap__ribbon--v::after {
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.22), transparent 30%, transparent 70%, rgba(0,0,0,.22)),
+    linear-gradient(90deg, transparent 2px, var(--gw-ribbon-edge) 2px 3px, transparent 3px calc(100% - 3px), var(--gw-ribbon-edge) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)),
+    var(--gw-ribbon);
+}
+.gift-wrap__ribbon--v::before { top: 0; transform-origin: 50% 0; }
+.gift-wrap__ribbon--v::after { bottom: 0; transform-origin: 50% 100%; }
+
+.gift-wrap__ribbon--h {
+  left: 0;
+  right: 0;
+  top: var(--gw-cross-y);
+  height: var(--gw-ribbon-w);
+  margin-top: calc(var(--gw-ribbon-w) / -2);
+}
+.gift-wrap__ribbon--h::before,
+.gift-wrap__ribbon--h::after {
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.22), transparent 30%, transparent 70%, rgba(0,0,0,.22)),
+    linear-gradient(180deg, transparent 2px, var(--gw-ribbon-edge) 2px 3px, transparent 3px calc(100% - 3px), var(--gw-ribbon-edge) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)),
+    var(--gw-ribbon);
+}
+.gift-wrap__ribbon--h::before { left: 0; transform-origin: 0 50%; }
+.gift-wrap__ribbon--h::after { right: 0; transform-origin: 100% 50%; }
+
+/* ---------- Schleife: schlank, zwei feine Schlaufen ---------- */
+.gift-wrap__bow {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: var(--gw-cross-y);
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+  background: var(--gw-ribbon);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.35);
+  pointer-events: none;
+}
+.gift-wrap__bow::before,
+.gift-wrap__bow::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: 40px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid var(--gw-ribbon);
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+.gift-wrap__bow::before {
+  right: 55%;
+  transform: translateY(-62%) rotate(-16deg);
+  transform-origin: 100% 50%;
+}
+.gift-wrap__bow::after {
+  left: 55%;
+  transform: translateY(-62%) rotate(16deg);
+  transform-origin: 0% 50%;
+}
+
+/* ---------- Anhänger: typografischer Block mit großer Nummer ---------- */
+.gift-wrap__tag {
+  position: absolute;
+  z-index: 3;
+  top: clamp(16px, 5%, 26px);
+  left: clamp(16px, 6%, 28px);
+  display: block;
+  max-width: calc(50% - var(--gw-ribbon-w) - clamp(16px, 6%, 28px) - 10px);
+  padding: 0 0 0 0;
+  color: var(--gw-ink);
+  font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.gift-wrap__tag::before {          /* große kursive Nummer + Haarlinie */
+  content: counter(gift, decimal-leading-zero);
+  display: block;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gw-ink-soft);
+  color: var(--gw-ink-soft);
+  font-family: var(--font-serif, "Instrument Serif", Georgia, "Times New Roman", serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 3.4rem);
+  letter-spacing: 0;
+  line-height: .9;
+  text-transform: none;
+  text-shadow: none;
+}
+
+/* ---------- Hinweis: Versalien, Haarlinien-Rahmen ---------- */
+.gift-wrap__hint {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(16px, 6%, 24px);
+  max-width: calc(100% - 32px);
+  padding: 9px 12px;
+  border-radius: 2px;
+  background: rgba(5, 8, 20, .86);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #ffffff;
+  font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.gift-wrap__hint::before {          /* feine Linie als Akzent */
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 1px;
+  margin: -2px 8px 0 0;
+  background: var(--gw-ribbon);
+}
+
+/* ---------- Glow (folgt dem Zeiger über --glow-x/-y) & Fokusring ---------- */
+.gift-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--glow-x, 50%) var(--glow-y, 40%),
+      rgba(255, 240, 210, .13), rgba(124, 240, 255, .04) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.gift-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 6;
+  border-radius: calc(var(--radius-lg, 22px) - 5px);
+  box-shadow: 0 0 0 2px var(--c-accent, #7cf0ff), 0 0 16px 1px rgba(124,240,255,.45);
+  opacity: 0;
+  pointer-events: none;
+}
+.gift-wrap:focus-visible::before { opacity: 1; }
+.gift-wrap:hover::after,
+.gift-wrap:focus-visible::after { opacity: 1; }
+
+/* ---------- Hover / Fokus: ruhig – leichtes Anheben, Schleife wippt ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gift-wrap:hover .gift-wrap__paper,
+  .gift-wrap:focus-visible .gift-wrap__paper {
+    transform: scale(1.012);
+  }
+  .gift-wrap:hover .gift-wrap__bow,
+  .gift-wrap:focus-visible .gift-wrap__bow {
+    animation: gw-bow-wiggle 1s var(--ease-out, cubic-bezier(.2,.8,.2,1)) 1;
+  }
+  .gift-wrap__hint::before {
+    transition: width 400ms var(--ease-out, cubic-bezier(.2,.8,.2,1));
+  }
+  .gift-wrap:hover .gift-wrap__hint::before,
+  .gift-wrap:focus-visible .gift-wrap__hint::before {
+    width: 24px;
+  }
+}
+
+@keyframes gw-bow-wiggle {
+  0%   { transform: translate(-50%, -50%) rotate(0); }
+  25%  { transform: translate(-50%, -62%) rotate(-6deg); }
+  50%  { transform: translate(-50%, -50%) rotate(4deg); }
+  75%  { transform: translate(-50%, -52%) rotate(-2deg); }
+  100% { transform: translate(-50%, -50%) rotate(0); }
+}
+
+/* =====================================================================
+   AUSPACKEN  (.wish-card.is-unwrapping, ca. 850 ms)
+   Ende-Signal für effects.js: Animation „gw-paper-right“.
+   ===================================================================== */
+.wish-card.is-unwrapping .gift-wrap {
+  pointer-events: none;
+  cursor: default;
+}
+.wish-card.is-unwrapping .gift-wrap::before { opacity: 0; }
+
+/* Lichtblitz in der Mitte */
+.wish-card.is-unwrapping .gift-wrap::after {
+  background: radial-gradient(65% 55% at 50% var(--gw-cross-y, 40%),
+      rgba(255, 244, 215, .55), rgba(124, 240, 255, .16) 42%, transparent 72%);
+  transition: none;
+  animation: gw-flash 640ms ease-out 140ms both;
+}
+
+.wish-card.is-unwrapping .gift-wrap__tag,
+.wish-card.is-unwrapping .gift-wrap__hint {
+  animation: gw-fade-out 200ms ease-out forwards;
+}
+
+.wish-card.is-unwrapping .gift-wrap__bow {
+  animation: gw-bow-pop 620ms cubic-bezier(.3,.7,.4,1) forwards;
+}
+
+.wish-card.is-unwrapping .gift-wrap__ribbon--v::before {
+  animation: gw-rib-up 460ms cubic-bezier(.5,0,.7,.4) 130ms forwards;
+}
+.wish-card.is-unwrapping .gift-wrap__ribbon--v::after {
+  animation: gw-rib-down 460ms cubic-bezier(.5,0,.7,.4) 130ms forwards;
+}
+.wish-card.is-unwrapping .gift-wrap__ribbon--h::before {
+  animation: gw-rib-left 460ms cubic-bezier(.5,0,.7,.4) 130ms forwards;
+}
+.wish-card.is-unwrapping .gift-wrap__ribbon--h::after {
+  animation: gw-rib-right 460ms cubic-bezier(.5,0,.7,.4) 130ms forwards;
+}
+
+.wish-card.is-unwrapping .gift-wrap__paper {
+  transform: none;
+  transition: none;
+}
+.wish-card.is-unwrapping .gift-wrap__paper::before {
+  animation: gw-paper-left 600ms cubic-bezier(.6,.04,.4,1) 240ms forwards;
+}
+.wish-card.is-unwrapping .gift-wrap__paper::after {
+  animation: gw-paper-right 600ms cubic-bezier(.6,.04,.4,1) 240ms forwards;
+}
+
+/* Inhalt taucht sanft auf */
+.wish-card.is-unwrapping > .wish-card__inner {
+  animation: gw-reveal 640ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) 280ms both;
+}
+
+@keyframes gw-fade-out {
+  to { opacity: 0; }
+}
+@keyframes gw-flash {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes gw-bow-pop {
+  0%   { transform: translate(-50%, -50%) rotate(0) scale(1); opacity: 1; }
+  25%  { transform: translate(-50%, -90%) rotate(-10deg) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -320%) rotate(90deg) scale(.6); opacity: 0; }
+}
+@keyframes gw-rib-up {
+  0%   { transform: none; opacity: 1; }
+  25%  { transform: translateY(-3px) scaleY(.98); opacity: 1; }
+  100% { transform: translateY(-70%) rotate(-6deg) scaleY(.4); opacity: 0; }
+}
+@keyframes gw-rib-down {
+  0%   { transform: none; opacity: 1; }
+  25%  { transform: translateY(3px) scaleY(.98); opacity: 1; }
+  100% { transform: translateY(70%) rotate(6deg) scaleY(.4); opacity: 0; }
+}
+@keyframes gw-rib-left {
+  0%   { transform: none; opacity: 1; }
+  25%  { transform: translateX(-3px) scaleX(.98); opacity: 1; }
+  100% { transform: translateX(-65%) rotate(5deg) scaleX(.4); opacity: 0; }
+}
+@keyframes gw-rib-right {
+  0%   { transform: none; opacity: 1; }
+  25%  { transform: translateX(3px) scaleX(.98); opacity: 1; }
+  100% { transform: translateX(65%) rotate(-5deg) scaleX(.4); opacity: 0; }
+}
+@keyframes gw-paper-left {
+  0%   { transform: none; opacity: 1; }
+  15%  { transform: translateX(-2%) rotate(-1deg); opacity: 1; }
+  100% { transform: translate(-112%, 6%) rotate(-14deg); opacity: 0; }
+}
+@keyframes gw-paper-right {
+  0%   { transform: none; opacity: 1; }
+  15%  { transform: translateX(2%) rotate(1deg); opacity: 1; }
+  100% { transform: translate(112%, 6%) rotate(14deg); opacity: 0; }
+}
+@keyframes gw-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   Reduzierte Bewegung: keinerlei Animation
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #snowCanvas { display: none; transition: none; }
+  .gift-wrap *,
+  .gift-wrap::before,
+  .gift-wrap::after,
+  .gift-wrap *::before,
+  .gift-wrap *::after,
+  .wish-card.is-unwrapping > .wish-card__inner {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fx-particle { display: none; }
+}
