@@ -72,7 +72,7 @@ window.WISHES = [
   {
     id: "schallplatten",
     name: "Schallplatten",
-    description: "Von Kanye West, Baby Keem, Kendrick Lamar, J. Cole oder A$AP Rocky. Im Zweifel bitte kurz fragen, welche ich schon habe!",
+    description: "Von Baby Keem, Kendrick Lamar, J. Cole oder A$AP Rocky. Im Zweifel bitte kurz fragen, welche ich schon habe!",
     price: 35,
     category: "Musik",
     priority: 2,
